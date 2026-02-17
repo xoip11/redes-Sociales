@@ -1,0 +1,66 @@
+﻿@model IEnumerable<EquipoManolo.Models.YoutubeModels>
+
+@{
+    ViewData["Title"] = "Buscar Videos";
+}
+
+<style>
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .thumbnail {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 200px;
+        border: none;
+        margin-top: 10px;
+    }
+</style>
+
+<h2>Buscar Videos</h2>
+
+<form asp-action="Index" method="post">
+    <input type="text" name="query" placeholder="Escribe algo..." />
+    <button type="submit">Buscar</button>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+@if (Model != null && Model.Any())
+{
+    <h3>Resultados:</h3>
+
+    <div class="grid">
+        @foreach (var video in Model)
+        {
+            <div class="card">
+                <img src="@video.Thumbnaiurl" class="thumbnail" />
+
+                <h4>@video.Title</h4>
+
+                <p>@video.Descripcion</p>
+
+                <iframe
+                    src="https://www.youtube.com/embed/@video.Idvideo&quot";
+                    allowfullscreen>
+                </iframe>
+            </div>
+        }
+    </div>
+}
+else if (Model != null)
+{
+    <p>No se encontraron resultados.</p>
+}
